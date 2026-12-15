@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        180deg,
+        #ffedf3,
+        #fff8fa,
+        #ffe5ef
+    );
+
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+h1 {
+    color: #c45b82;
+    font-size: clamp(22px, 5vw, 32px);
+    margin-bottom: 70px;
+}
+
+.envelope {
+    position: relative;
+    width: min(300px, 85vw);
+    height: 190px;
+    border: none;
+    background: #e98db1;
+    border-radius: 5px;
+    cursor: pointer;
+    perspective: 800px;
+    overflow: hidden;
+    margin: auto;
+}
+
+.carta {
+    position: absolute;
+    width: 86%;
+    height: 220px;
+    left: 7%;
+    bottom: -55px;
+
+    background: #fffdfd;
+    border-radius: 8px;
+
+    padding: 20px 14px;
+    color: #c45b82;
+
+    transform: translateY(0);
+    transition: transform 1s ease;
+
+    z-index: 2;
+    overflow: hidden;
+}
+
+.carta h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.carta p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.bolso {
+    position: absolute;
+    inset: 0;
+
+    background: #f4a9c7;
+
+    clip-path: polygon(
+        0 0,
+        50% 48%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+.aba {
+    position: absolute;
+    inset: 0;
+
+    background: #ce6e98;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 58%
+    );
+
+    transform-origin: top;
+    transition: transform 0.8s ease;
+
+    z-index: 4;
+}
+
+
+.coracao {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: white;
+    font-size: 35px;
+
+    z-index: 5;
+    transition: opacity 0.3s;
+}
+
+
+.instrucao {
+    margin-top: 55px;
+    color: #c45b82;
+    font-size: 17px;
+}
+
+.envelope.aberto {
+    overflow: visible;
+}
+
+.envelope.aberto .carta {
+    transform: translateY(-100px);
+    height: 260px;
+    overflow: visible;
+}
+
+.envelope.aberto .aba {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.aberto .coracao {
+    opacity: 0;
+}
+
+.envelope.aberto .bolso {
+    z-index: 3;
+}
+
+.container::after {
+    content: "♥";
+    display: block;
+    margin-top: 35px;
+    color: #e77ca7;
+    font-size: 40px;
+    animation: pulsar 1s infinite alternate;
+}
+
+@keyframes pulsar {
+    from {
+        transform: scale(1);
+    }
+
+    to {transform: scale(1.2);}}
+
+
+@media (max-width: 480px) {
+
+    h1 {margin-bottom: 55px;}
+
+    .envelope {
+        width: 270px;
+        height: 170px;
+    }
+
+    .envelope.aberto .carta {
+        transform: translateY(-95px);
+    }
+
+    .carta h2 {
+        font-size: 20px;
+    }
+
+    .carta p {
+        font-size: 14px;
+    }
+
+    .instrucao {
+        font-size: 15px;
+    }
+}
